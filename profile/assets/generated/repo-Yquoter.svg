@@ -26,8 +26,16 @@
   <text x="20" y="84" fill="#94A3B8" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">via one interface.</text>
 
   <!-- Topics -->
-  <rect x="20" y="100" width="102" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
-  <text x="71.0" y="115" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Apache-2.0</text>
+  <rect x="20" y="100" width="111" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
+  <text x="75.6" y="115" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">agent-skills</text>
+  <rect x="139" y="100" width="81" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
+  <text x="179.6" y="115" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">featured</text>
+  <rect x="228" y="100" width="73" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
+  <text x="264.6" y="115" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">finance</text>
+  <rect x="309" y="100" width="56" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
+  <text x="337.2" y="115" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">mcp</text>
+  <rect x="373" y="100" width="172" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
+  <text x="459.2" y="115" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">quantitative-finance</text>
 
   <!-- Footer Telemetry -->
   <line x1="20" y1="130" x2="880" y2="130" stroke="#22304D" stroke-opacity="0.7"/>
