@@ -1,0 +1,49 @@
+<svg width="440" height="174" viewBox="0 0 440 174" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1529"/>
+      <stop offset="100%" stop-color="#080D1B"/>
+    </linearGradient>
+    <linearGradient id="rcAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#9B7BF7"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="439" height="173" rx="12" fill="url(#rcBg)" stroke="#22304D"/>
+  <rect x="18" y="0.5" width="96" height="2" rx="1" fill="url(#rcAccent)" opacity="0.88"/>
+
+  <!-- Repo Title -->
+  <text x="20" y="34" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">YottaAlpha /</text>
+  <text x="117" y="34" fill="#EEF2FA" font-size="16" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">Yquant</text>
+
+  <!-- Live Status Pill -->
+  <rect x="290" y="16" width="130" height="24" rx="12" fill="#141D38" stroke="#2E3F6B"/>
+  <text x="355.0" y="32" text-anchor="middle" fill="#C4B5FD" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">v0.0.1 · PyPI</text>
+
+  <!-- Description -->
+  <text x="20" y="64" fill="#94A3B8" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">Yquant: Your local-first, agent-native quant</text>
+  <text x="20" y="84" fill="#94A3B8" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">platform. Build, audit, and paper-trade CN/HK/U...</text>
+
+  <!-- Topics -->
+  <rect x="20" y="102" width="104" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
+  <text x="71.8" y="117" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">backtesting</text>
+  <rect x="132" y="102" width="56" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
+  <text x="159.6" y="117" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">mcp</text>
+  <rect x="196" y="102" width="104" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
+  <text x="247.4" y="117" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">multi-agent</text>
+
+  <!-- Footer Telemetry -->
+  <line x1="20" y1="138" x2="420" y2="138" stroke="#22304D" stroke-opacity="0.7"/>
+  <circle cx="26" cy="155" r="4" fill="#38BDF8"/>
+  <text x="37" y="159" fill="#94A3B8" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Python</text>
+  <text x="142" y="159" fill="#38BDF8" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">&#9733; 0</text>
+  <g transform="translate(202, 148)" stroke="#64748B" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="3" cy="2.5" r="1.6"/>
+    <circle cx="11" cy="2.5" r="1.6"/>
+    <circle cx="7" cy="10.5" r="1.6"/>
+    <path d="M3 4.2v1.5c0 1.4 1.2 2.2 4 2.2s4-.8 4-2.2V4.2M7 7.9v1"/>
+  </g>
+  <text x="220" y="159" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">0</text>
+  <text x="420" y="159" text-anchor="end" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Updated 2026-12</text>
+</svg>

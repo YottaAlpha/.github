@@ -50,7 +50,7 @@
   <line x1="84" y1="276" x2="816" y2="276" stroke="#22304D" stroke-opacity="0.8"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">
     <text x="182" y="302" fill="#64748B">REPOSITORIES</text>
-    <text x="182" y="322" fill="#EEF2FA" font-weight="600">1 Public</text>
+    <text x="182" y="322" fill="#EEF2FA" font-weight="600">2 Public</text>
 
     <text x="360" y="302" fill="#64748B">TOTAL STARS</text>
     <text x="360" y="322" fill="#38BDF8" font-weight="600">&#9733; 7</text>

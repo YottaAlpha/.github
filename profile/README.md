@@ -12,9 +12,8 @@
 
 <!-- AUTO-REPOS:START -->
 <p align="center">
-  <a href="https://github.com/YottaAlpha/Yquoter">
-    <img src="./assets/generated/repo-Yquoter.svg" alt="Yquoter" width="100%" />
-  </a>
+  <a href="https://github.com/YottaAlpha/Yquoter"><img src="./assets/generated/repo-Yquoter.svg" alt="Yquoter" width="49%" /></a>
+  <a href="https://github.com/YottaAlpha/Yquant"><img src="./assets/generated/repo-Yquant.svg" alt="Yquant" width="49%" /></a>
 </p>
 <!-- AUTO-REPOS:END -->
 
