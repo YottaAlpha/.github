@@ -23,7 +23,7 @@
 
   <!-- Description -->
   <text x="20" y="64" fill="#94A3B8" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">Yquant: Your local-first, agent-native quant</text>
-  <text x="20" y="84" fill="#94A3B8" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">platform. Build, audit, and paper-trade CN/HK/U...</text>
+  <text x="20" y="84" fill="#94A3B8" font-size="13" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">platform. Build, audit, and paper-trade...</text>
 
   <!-- Topics -->
   <rect x="20" y="102" width="104" height="22" rx="6" fill="#05070E" stroke="#22304D"/>

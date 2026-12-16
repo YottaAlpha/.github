@@ -14,8 +14,8 @@
     <rect x="16" y="0.5" width="72" height="2" rx="1" fill="url(#pTop)"/>
     <text x="20" y="30" fill="#9B7BF7" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">01 /</text>
     <text x="54" y="30" fill="#EEF2FA" font-size="14" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">Data Mining &amp; Signals</text>
-    <text x="20" y="60" fill="#94A3B8" font-size="12.5" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">Multi-source ingestion, regulatory filings &amp;</text>
-    <text x="20" y="79" fill="#94A3B8" font-size="12.5" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">structured data pipelines with provenance.</text>
+    <text x="20" y="60" fill="#94A3B8" font-size="12" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">Multi-source ingestion, SEC filings &amp;</text>
+    <text x="20" y="79" fill="#94A3B8" font-size="12" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">structured data pipelines with provenance.</text>
     <text x="20" y="109" fill="#38BDF8" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Data &#183; Mining &#183; Signals</text>
   </g>
   <g transform="translate(306, 0)">
@@ -23,8 +23,8 @@
     <rect x="16" y="0.5" width="72" height="2" rx="1" fill="url(#pTop)"/>
     <text x="20" y="30" fill="#9B7BF7" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">02 /</text>
     <text x="54" y="30" fill="#EEF2FA" font-size="14" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">Quantitative Systems</text>
-    <text x="20" y="60" fill="#94A3B8" font-size="12.5" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">Algorithmic research, walk-forward validation,</text>
-    <text x="20" y="79" fill="#94A3B8" font-size="12.5" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">and deterministic risk engineering.</text>
+    <text x="20" y="60" fill="#94A3B8" font-size="12" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">Algorithmic research, walk-forward tests,</text>
+    <text x="20" y="79" fill="#94A3B8" font-size="12" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">and deterministic risk engineering.</text>
     <text x="20" y="109" fill="#38BDF8" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Quant &#183; Backtesting &#183; Risk</text>
   </g>
   <g transform="translate(612, 0)">
@@ -32,8 +32,8 @@
     <rect x="16" y="0.5" width="72" height="2" rx="1" fill="url(#pTop)"/>
     <text x="20" y="30" fill="#9B7BF7" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">03 /</text>
     <text x="54" y="30" fill="#EEF2FA" font-size="14" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">LLMs &amp; Agents</text>
-    <text x="20" y="60" fill="#94A3B8" font-size="12.5" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">Multi-agent orchestration, MCP &amp; CLI tools,</text>
-    <text x="20" y="79" fill="#94A3B8" font-size="12.5" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">grounded reasoning &amp; verifiable evals.</text>
+    <text x="20" y="60" fill="#94A3B8" font-size="12" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">Multi-agent workflows, MCP &amp; CLI tools,</text>
+    <text x="20" y="79" fill="#94A3B8" font-size="12" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">grounded reasoning &amp; verifiable evals.</text>
     <text x="20" y="109" fill="#38BDF8" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">LLMs &#183; Agents &#183; Tooling</text>
   </g>
 </svg>

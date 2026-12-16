@@ -14,11 +14,11 @@ from __future__ import annotations
 
 import base64
 from dataclasses import dataclass
+import hashlib
 import html
 import json
 import os
 from pathlib import Path
-import re
 import textwrap
 from typing import Any, Dict, List, Optional
 import urllib.error
@@ -208,8 +208,14 @@ def _wrap_description(text: str, width: int, max_lines: int = 2) -> List[str]:
         return ["Open-source research infrastructure."]
     if len(lines) > max_lines:
         trimmed = lines[max_lines - 1]
-        if len(trimmed) > width - 3:
-            trimmed = trimmed[: width - 3].rstrip()
+        max_len = width - 3
+        if len(trimmed) > max_len:
+            candidate = trimmed[:max_len].rstrip()
+            if " " in candidate:
+                candidate = candidate.rsplit(" ", 1)[0]
+            trimmed = candidate.rstrip(".,;:/-")
+        else:
+            trimmed = trimmed.rstrip(".,;:/-")
         lines = lines[: max_lines - 1] + [f"{trimmed}..."]
     return lines
 
@@ -313,21 +319,21 @@ def render_pillars_svg() -> str:
         (
             "01",
             "Data Mining &amp; Signals",
-            "Multi-source ingestion, regulatory filings &amp;",
+            "Multi-source ingestion, SEC filings &amp;",
             "structured data pipelines with provenance.",
             "Data &#183; Mining &#183; Signals",
         ),
         (
             "02",
             "Quantitative Systems",
-            "Algorithmic research, walk-forward validation,",
+            "Algorithmic research, walk-forward tests,",
             "and deterministic risk engineering.",
             "Quant &#183; Backtesting &#183; Risk",
         ),
         (
             "03",
             "LLMs &amp; Agents",
-            "Multi-agent orchestration, MCP &amp; CLI tools,",
+            "Multi-agent workflows, MCP &amp; CLI tools,",
             "grounded reasoning &amp; verifiable evals.",
             "LLMs &#183; Agents &#183; Tooling",
         ),
@@ -340,8 +346,8 @@ def render_pillars_svg() -> str:
     <rect x="16" y="0.5" width="72" height="2" rx="1" fill="url(#pTop)"/>
     <text x="20" y="30" fill="{p['accent_violet']}" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">{num} /</text>
     <text x="54" y="30" fill="{p['text_primary']}" font-size="14" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-weight="600">{title}</text>
-    <text x="20" y="60" fill="{p['text_secondary']}" font-size="12.5" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">{l1}</text>
-    <text x="20" y="79" fill="{p['text_secondary']}" font-size="12.5" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">{l2}</text>
+    <text x="20" y="60" fill="{p['text_secondary']}" font-size="12" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">{l1}</text>
+    <text x="20" y="79" fill="{p['text_secondary']}" font-size="12" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">{l2}</text>
     <text x="20" y="109" fill="{p['accent_cyan']}" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{tag}</text>
   </g>""")
 
@@ -374,11 +380,12 @@ def render_repo_card_svg(repo: RepoInfo, *, wide: bool = False) -> str:
     badge_w = max(86, min(168, len(repo.status_badge) * 8 + 26))
     badge_x = w - 20 - badge_w
 
-    # Build up to 3 topic pills without overlapping the right edge.
+    # Build up to 3 topic pills without overlapping the right edge (skip internal sorting topic).
+    display_topics = [t for t in repo.topics if t.lower() != "featured"]
     topic_chips: List[str] = []
     cur_x = 20
     chip_y = 100 if wide else 102
-    for topic in repo.topics[: (5 if wide else 3)]:
+    for topic in display_topics[: (5 if wide else 3)]:
         safe_t = html.escape(topic)
         tw = max(56, len(topic) * 7.6 + 20)
         if cur_x + tw > w - 20:
@@ -469,7 +476,15 @@ def render_footer_svg() -> str:
 """
 
 
-def build_repos_markdown(repos: List[RepoInfo]) -> str:
+def _write_hashed_svg(prefix: str, svg_content: str) -> str:
+    """Write *svg_content* with a short content hash to bust GitHub Camo/CDN caches."""
+    digest = hashlib.sha256(svg_content.encode("utf-8")).hexdigest()[:8]
+    filename = f"{prefix}-{digest}.svg"
+    (GENERATED_DIR / filename).write_text(svg_content, encoding="utf-8", newline="\n")
+    return filename
+
+
+def build_repos_markdown(repos: List[RepoInfo], repo_files: Dict[str, str]) -> str:
     """Build Markdown/HTML image links for all dynamically discovered repos."""
     if not repos:
         return "_No public repositories discovered yet._"
@@ -479,7 +494,7 @@ def build_repos_markdown(repos: List[RepoInfo]) -> str:
         return (
             '<p align="center">\n'
             f'  <a href="{r.html_url}">\n'
-            f'    <img src="./assets/generated/repo-{r.name}.svg" alt="{r.name}" width="100%" />\n'
+            f'    <img src="./assets/generated/{repo_files[r.name]}" alt="{r.name}" width="100%" />\n'
             "  </a>\n"
             "</p>"
         )
@@ -488,7 +503,7 @@ def build_repos_markdown(repos: List[RepoInfo]) -> str:
     for idx, r in enumerate(repos):
         lines.append(
             f'  <a href="{r.html_url}">'
-            f'<img src="./assets/generated/repo-{r.name}.svg" alt="{r.name}" width="49%" />'
+            f'<img src="./assets/generated/{repo_files[r.name]}" alt="{r.name}" width="49%" />'
             "</a>"
         )
         if idx % 2 == 1 and idx != len(repos) - 1:
@@ -497,18 +512,28 @@ def build_repos_markdown(repos: List[RepoInfo]) -> str:
     return "\n".join(lines)
 
 
-def update_readme(repos_md: str) -> None:
-    """Replace the auto-generated repository block inside ``profile/README.md``."""
-    content = README_PATH.read_text(encoding="utf-8")
-    pattern = re.compile(
-        rf"{re.escape(AUTO_START)}.*?{re.escape(AUTO_END)}",
-        flags=re.DOTALL,
+def write_readme(hero_file: str, pillars_file: str, repos_md: str, footer_file: str) -> None:
+    """Write ``profile/README.md`` referencing the latest content-hashed SVGs."""
+    content = (
+        '<p align="center">\n'
+        f'  <img src="./assets/generated/{hero_file}" '
+        'alt="YottaAlpha — Open Infrastructure for Agentic Intelligence &amp; Quantitative Systems" '
+        'width="100%" />\n'
+        "</p>\n\n"
+        "### Research Focus\n\n"
+        '<p align="center">\n'
+        f'  <img src="./assets/generated/{pillars_file}" alt="YottaAlpha Research Pillars" width="100%" />\n'
+        "</p>\n\n"
+        "### Projects\n\n"
+        f"{AUTO_START}\n"
+        f"{repos_md}\n"
+        f"{AUTO_END}\n\n"
+        "<br/>\n\n"
+        '<p align="center">\n'
+        f'  <img src="./assets/generated/{footer_file}" alt="YottaAlpha Footer" width="100%" />\n'
+        "</p>\n"
     )
-    replacement = f"{AUTO_START}\n{repos_md}\n{AUTO_END}"
-    if not pattern.search(content):
-        raise ValueError(f"Auto-update markers not found in {README_PATH}.")
-    updated = pattern.sub(replacement, content, count=1)
-    README_PATH.write_text(updated, encoding="utf-8", newline="\n")
+    README_PATH.write_text(content, encoding="utf-8", newline="\n")
 
 
 def main() -> None:
@@ -517,28 +542,22 @@ def main() -> None:
     repos = discover_org_repos(ORG_NAME)
     logo_uri = _load_logo_data_uri()
 
-    # Clean stale repo card SVGs so archived/renamed repos never linger.
-    for old in GENERATED_DIR.glob("repo-*.svg"):
+    # Remove previously generated SVGs so stale hashes or archived repos never linger.
+    for old in GENERATED_DIR.glob("*.svg"):
         old.unlink()
 
-    (GENERATED_DIR / "hero.svg").write_text(
-        render_hero_svg(repos, logo_uri), encoding="utf-8", newline="\n"
-    )
-    (GENERATED_DIR / "pillars.svg").write_text(
-        render_pillars_svg(), encoding="utf-8", newline="\n"
-    )
-    (GENERATED_DIR / "footer.svg").write_text(
-        render_footer_svg(), encoding="utf-8", newline="\n"
-    )
+    hero_file = _write_hashed_svg("hero", render_hero_svg(repos, logo_uri))
+    pillars_file = _write_hashed_svg("pillars", render_pillars_svg())
+    footer_file = _write_hashed_svg("footer", render_footer_svg())
 
     single_wide = len(repos) == 1
+    repo_files: Dict[str, str] = {}
     for repo in repos:
-        svg_path = GENERATED_DIR / f"repo-{repo.name}.svg"
-        svg_path.write_text(
-            render_repo_card_svg(repo, wide=single_wide), encoding="utf-8", newline="\n"
+        repo_files[repo.name] = _write_hashed_svg(
+            f"repo-{repo.name}", render_repo_card_svg(repo, wide=single_wide)
         )
 
-    update_readme(build_repos_markdown(repos))
+    write_readme(hero_file, pillars_file, build_repos_markdown(repos, repo_files), footer_file)
     print(f"Generated profile assets for {ORG_NAME}: {[r.name for r in repos]}")
 
 

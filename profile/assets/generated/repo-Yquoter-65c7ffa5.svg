@@ -28,10 +28,10 @@
   <!-- Topics -->
   <rect x="20" y="102" width="111" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
   <text x="75.6" y="117" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">agent-skills</text>
-  <rect x="139" y="102" width="81" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
-  <text x="179.6" y="117" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">featured</text>
-  <rect x="228" y="102" width="73" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
-  <text x="264.6" y="117" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">finance</text>
+  <rect x="139" y="102" width="73" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
+  <text x="175.8" y="117" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">finance</text>
+  <rect x="220" y="102" width="56" height="22" rx="6" fill="#05070E" stroke="#22304D"/>
+  <text x="248.4" y="117" text-anchor="middle" fill="#64748B" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">mcp</text>
 
   <!-- Footer Telemetry -->
   <line x1="20" y1="138" x2="420" y2="138" stroke="#22304D" stroke-opacity="0.7"/>
